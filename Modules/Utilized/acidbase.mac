@@ -137,6 +137,20 @@ chem_acidbase_conjugate_acid(base) := block([idx],
     if is(idx = 0) then "" else %_ACIDBASE_DATA[idx]
 )$
 
+/* Name functions */
+
+/* Retrieve the (German) name of an acid */
+chem_acidbase_acid_name(acid) := block([idx],
+    idx: _acidbase_find_acid(if stringp(acid) then acid else string(acid)),
+    if is(idx = 0) then null else %_ACIDBASE_DATA[idx + 5]
+)$
+
+/* Retrieve the (German) name of a base */
+chem_acidbase_base_name(base) := block([idx],
+    idx: _acidbase_find_base(if stringp(base) then base else string(base)),
+    if is(idx = 0) then null else %_ACIDBASE_DATA[idx + 6]
+)$
+
 /* Navigation arrays */
 
 /* All acids */
