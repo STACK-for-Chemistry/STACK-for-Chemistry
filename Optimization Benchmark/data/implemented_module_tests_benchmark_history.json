@@ -101,6 +101,33 @@
         "solubility": true,
         "thermodynamictables": true
       }
+    },
+    {
+      "version": 3,
+      "timestamp": "2026-12-01T10:57:12.417568",
+      "runtimes": {},
+      "statuses": {
+        "acidbase": "error",
+        "electrochemistry": "error",
+        "nuclidetable": "error",
+        "numericops": "error",
+        "pse": "error",
+        "pse_masses": "error",
+        "reactions": "error",
+        "solubility": "error",
+        "thermodynamictables": "error"
+      },
+      "coverage_ok": {
+        "acidbase": true,
+        "electrochemistry": true,
+        "nuclidetable": true,
+        "numericops": true,
+        "pse": true,
+        "pse_masses": true,
+        "reactions": true,
+        "solubility": true,
+        "thermodynamictables": true
+      }
     }
   ]
 }
