@@ -5,63 +5,64 @@
     Simplified, robust acid-base helper.
 */
 
-/* Acid-base database: flat list [acid, pKa, pKb, base, nH, acid, pKa, pKb, base, nH, ...] 
-   nH = number of acidic protons for that species */
+/* Acid-base database: flat list [acid, pKa, pKb, base, nH, acid_name, base_name, ...]
+   nH = number of acidic protons for that species
+   acid_name / base_name = German names of the acid and its conjugate base */
 %_ACIDBASE_DATA: [
     /* Strong acids (pKa < 0) */
-    "H3O+", 0, 14, "H2O", 1,
-    "HCl", -7.0, 21.0, "Cl-", 1,
-    "HBr", -9.0, 23.0, "Br-", 1,
-    "HI", -10.0, 24.0, "I-", 1,
-    "H2SO4", -2.0, 16.0, "HSO4-", 2,
-    "HNO3", -1.0, 15.0, "NO3-", 1,
-    "HClO4", -10.0, 24.0, "ClO4-", 1,
-    "HClO3", -1.0, 15.0, "ClO3-", 1,
+    "H3O+", 0, 14, "H2O", 1, "Oxonium", "Wasser",
+    "HCl", -7.0, 21.0, "Cl-", 1, "Salzsäure", "Chlorid",
+    "HBr", -9.0, 23.0, "Br-", 1, "Bromwasserstoffsäure", "Bromid",
+    "HI", -10.0, 24.0, "I-", 1, "Iodwasserstoffsäure", "Iodid",
+    "H2SO4", -2.0, 16.0, "HSO4-", 2, "Schwefelsäure", "Hydrogensulfat",
+    "HNO3", -1.0, 15.0, "NO3-", 1, "Salpetersäure", "Nitrat",
+    "HClO4", -10.0, 24.0, "ClO4-", 1, "Perchlorsäure", "Perchlorat",
+    "HClO3", -1.0, 15.0, "ClO3-", 1, "Chlorsäure", "Chlorat",
     
     /* Weak acids (pKa > 0) */
-    "H2O", 14, 0, "OH-", 1,
-    "HSO4-", 1.92, 12.08, "SO4^{2-}", 1,
-    "H3PO4", 2.12, 11.88, "H2PO4-", 3,
-    "H2PO4-", 7.21, 6.79, "HPO4^{2-}", 2,
-    "HPO4^{2-}", 12.32, 1.68, "PO4^{3-}", 1,
-    "HF", 3.17, 10.83, "F-", 1,
-    "HNO2", 3.25, 10.75, "NO2-", 1,
-    "HCOOH", 3.75, 10.25, "HCOO-", 1,
-    "C6H5COOH", 4.20, 9.80, "C6H5COO-", 1,
-    "CH3COOH", 4.76, 9.24, "CH3COO-", 1,
-    "H2CO3", 6.35, 7.65, "HCO3-", 2,
-    "HCO3-", 10.33, 3.67, "CO3^{2-}", 1,
-    "H2S", 7.00, 7.00, "HS-", 2,
-    "HS-", 12.89, 1.11, "S^{2-}", 1,
-    "HClO2", 1.94, 12.06, "ClO2-", 1,
-    "HClO", 7.53, 6.47, "ClO-", 1,
-    "HBrO", 8.59, 5.41, "BrO-", 1,
-    "HIO", 10.64, 3.36, "IO-", 1,
-    "HCN", 9.21, 4.79, "CN-", 1,
-    "NH4+", 9.25, 4.75, "NH3", 1,
-    "H2O2", 11.62, 2.38, "HO2-", 2,
-    "C6H5OH", 9.95, 4.05, "C6H5O-", 1,
-    "H3BO3", 9.24, 4.76, "H2BO3-", 3,
-    "H2SiO3", 9.77, 4.23, "HSiO3-", 2,
-    "HSiO3-", 11.80, 2.20, "SiO3^{2-}", 1,
-    "H2C2O4", 1.25, 12.75, "HC2O4-", 2,
-    "HC2O4-", 4.27, 9.73, "C2O4^{2-}", 1,
-    "H2SO3", 1.81, 12.19, "HSO3-", 2,
-    "HSO3-", 6.91, 7.09, "SO3^{2-}", 1,
-    "H3AsO4", 2.22, 11.78, "H2AsO4-", 3,
-    "H2AsO4-", 6.98, 7.02, "HAsO4^{2-}", 2,
-    "HAsO4^{2-}", 11.50, 2.50, "AsO4^{3-}", 1,
-    "H2CrO4", 0.74, 13.26, "HCrO4-", 2,
-    "HCrO4-", 6.49, 7.51, "CrO4^{2-}", 1,
-    "CH3NH3+", 10.64, 3.36, "CH3NH2", 1,
-    "(CH3)2NH2+", 10.73, 3.27, "(CH3)2NH", 1,
-    "(CH3)3NH+", 9.80, 4.20, "(CH3)3N", 1,
-    "C2H5NH3+", 10.81, 3.19, "C2H5NH2", 1,
-    "C6H5NH3+", 4.63, 9.37, "C6H5NH2", 1,
-    "N2H5+", 8.07, 5.93, "N2H4", 1,
-    "HONH3+", 5.96, 8.04, "HONH2", 1,
-    "H2NCONH3+", 0.18, 13.82, "H2NCONH2", 1,
-    "C5H5NH+", 5.23, 8.77, "C5H5N", 1
+    "H2O", 14, 0, "OH-", 1, "Wasser", "Hydroxid",
+    "HSO4-", 1.92, 12.08, "SO4^{2-}", 1, "Hydrogensulfat", "Sulfat",
+    "H3PO4", 2.12, 11.88, "H2PO4-", 3, "Phosphorsäure", "Dihydrogenphosphat",
+    "H2PO4-", 7.21, 6.79, "HPO4^{2-}", 2, "Dihydrogenphosphat", "Hydrogenphosphat",
+    "HPO4^{2-}", 12.32, 1.68, "PO4^{3-}", 1, "Hydrogenphosphat", "Phosphat",
+    "HF", 3.17, 10.83, "F-", 1, "Flusssäure", "Fluorid",
+    "HNO2", 3.25, 10.75, "NO2-", 1, "Salpetrige Säure", "Nitrit",
+    "HCOOH", 3.75, 10.25, "HCOO-", 1, "Ameisensäure", "Formiat",
+    "C6H5COOH", 4.20, 9.80, "C6H5COO-", 1, "Benzoesäure", "Benzoat",
+    "CH3COOH", 4.76, 9.24, "CH3COO-", 1, "Essigsäure", "Acetat",
+    "H2CO3", 6.35, 7.65, "HCO3-", 2, "Kohlensäure", "Hydrogencarbonat",
+    "HCO3-", 10.33, 3.67, "CO3^{2-}", 1, "Hydrogencarbonat", "Carbonat",
+    "H2S", 7.00, 7.00, "HS-", 2, "Schwefelwasserstoff", "Hydrogensulfid",
+    "HS-", 12.89, 1.11, "S^{2-}", 1, "Hydrogensulfid", "Sulfid",
+    "HClO2", 1.94, 12.06, "ClO2-", 1, "Chlorige Säure", "Chlorit",
+    "HClO", 7.53, 6.47, "ClO-", 1, "Hypochlorige Säure", "Hypochlorit",
+    "HBrO", 8.59, 5.41, "BrO-", 1, "Hypobromige Säure", "Hypobromit",
+    "HIO", 10.64, 3.36, "IO-", 1, "Hypoiodige Säure", "Hypoiodit",
+    "HCN", 9.21, 4.79, "CN-", 1, "Blausäure", "Cyanid",
+    "NH4+", 9.25, 4.75, "NH3", 1, "Ammonium", "Ammoniak",
+    "H2O2", 11.62, 2.38, "HO2-", 2, "Wasserstoffperoxid", "Hydroperoxid",
+    "C6H5OH", 9.95, 4.05, "C6H5O-", 1, "Phenol", "Phenolat",
+    "H3BO3", 9.24, 4.76, "H2BO3-", 3, "Borsäure", "Dihydrogenborat",
+    "H2SiO3", 9.77, 4.23, "HSiO3-", 2, "Kieselsäure", "Hydrogensilicat",
+    "HSiO3-", 11.80, 2.20, "SiO3^{2-}", 1, "Hydrogensilicat", "Silicat",
+    "H2C2O4", 1.25, 12.75, "HC2O4-", 2, "Oxalsäure", "Hydrogenoxalat",
+    "HC2O4-", 4.27, 9.73, "C2O4^{2-}", 1, "Hydrogenoxalat", "Oxalat",
+    "H2SO3", 1.81, 12.19, "HSO3-", 2, "Schweflige Säure", "Hydrogensulfit",
+    "HSO3-", 6.91, 7.09, "SO3^{2-}", 1, "Hydrogensulfit", "Sulfit",
+    "H3AsO4", 2.22, 11.78, "H2AsO4-", 3, "Arsensäure", "Dihydrogenarsenat",
+    "H2AsO4-", 6.98, 7.02, "HAsO4^{2-}", 2, "Dihydrogenarsenat", "Hydrogenarsenat",
+    "HAsO4^{2-}", 11.50, 2.50, "AsO4^{3-}", 1, "Hydrogenarsenat", "Arsenat",
+    "H2CrO4", 0.74, 13.26, "HCrO4-", 2, "Chromsäure", "Hydrogenchromat",
+    "HCrO4-", 6.49, 7.51, "CrO4^{2-}", 1, "Hydrogenchromat", "Chromat",
+    "CH3NH3+", 10.64, 3.36, "CH3NH2", 1, "Methylammonium", "Methylamin",
+    "(CH3)2NH2+", 10.73, 3.27, "(CH3)2NH", 1, "Dimethylammonium", "Dimethylamin",
+    "(CH3)3NH+", 9.80, 4.20, "(CH3)3N", 1, "Trimethylammonium", "Trimethylamin",
+    "C2H5NH3+", 10.81, 3.19, "C2H5NH2", 1, "Ethylammonium", "Ethylamin",
+    "C6H5NH3+", 4.63, 9.37, "C6H5NH2", 1, "Anilinium", "Anilin",
+    "N2H5+", 8.07, 5.93, "N2H4", 1, "Hydrazinium", "Hydrazin",
+    "HONH3+", 5.96, 8.04, "HONH2", 1, "Hydroxylammonium", "Hydroxylamin",
+    "H2NCONH3+", 0.18, 13.82, "H2NCONH2", 1, "Uronium", "Harnstoff",
+    "C5H5NH+", 5.23, 8.77, "C5H5N", 1, "Pyridinium", "Pyridin"
 ]$
 
 /* Helper: find index of acid (returns position of acid, or 0 if not found) */
@@ -71,7 +72,7 @@ _acidbase_find_acid(acid) := block([i, n, result],
     i: 1,
     while i <= n do (
         if is(%_ACIDBASE_DATA[i] = acid) then (result: i, return(result)),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -83,7 +84,7 @@ _acidbase_find_base(base) := block([i, n, result],
     i: 4,
     while i <= n do (
         if is(%_ACIDBASE_DATA[i] = base) then (result: i - 3, return(result)),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -143,7 +144,7 @@ chem_acid_array() := block([result, i, n],
     i: 1,
     while i <= n do (
         result: append(result, [%_ACIDBASE_DATA[i]]),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -155,7 +156,7 @@ chem_base_array() := block([result, i, n],
     i: 4,
     while i <= n do (
         result: append(result, [%_ACIDBASE_DATA[i]]),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -168,7 +169,7 @@ chem_strong_acid_array() := block([result, i, n, pKa],
     while i <= n do (
         pKa: %_ACIDBASE_DATA[i + 1],
         if numberp(pKa) and is(pKa < 0) then result: append(result, [%_ACIDBASE_DATA[i]]),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -181,7 +182,7 @@ chem_weak_acid_array() := block([result, i, n, pKa],
     while i <= n do (
         pKa: %_ACIDBASE_DATA[i + 1],
         if numberp(pKa) and is(pKa > 0) then result: append(result, [%_ACIDBASE_DATA[i]]),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -194,7 +195,7 @@ chem_strong_base_array() := block([result, i, n, pKb],
     while i <= n do (
         pKb: %_ACIDBASE_DATA[i + 2],
         if numberp(pKb) and is(pKb <= 0) then result: append(result, [%_ACIDBASE_DATA[i + 3]]),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -207,7 +208,7 @@ chem_weak_base_array() := block([result, i, n, pKb],
     while i <= n do (
         pKb: %_ACIDBASE_DATA[i + 2],
         if numberp(pKb) and is(pKb > 0) and is(pKb < 14) then result: append(result, [%_ACIDBASE_DATA[i + 3]]),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -220,7 +221,7 @@ chem_acid_array_nH(nH_target) := block([result, i, n, nH],
     while i <= n do (
         nH: %_ACIDBASE_DATA[i + 4],
         if numberp(nH) and is(nH = nH_target) then result: append(result, [%_ACIDBASE_DATA[i]]),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -235,7 +236,7 @@ chem_strong_acid_array_nH(nH_target) := block([result, i, n, pKa, nH],
         nH: %_ACIDBASE_DATA[i + 4],
         if numberp(pKa) and is(pKa < 0) and numberp(nH) and is(nH = nH_target) then 
             result: append(result, [%_ACIDBASE_DATA[i]]),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
@@ -250,7 +251,7 @@ chem_weak_acid_array_nH(nH_target) := block([result, i, n, pKa, nH],
         nH: %_ACIDBASE_DATA[i + 4],
         if numberp(pKa) and is(pKa > 0) and numberp(nH) and is(nH = nH_target) then 
             result: append(result, [%_ACIDBASE_DATA[i]]),
-        i: i + 5
+        i: i + 7
     ),
     result
 )$
